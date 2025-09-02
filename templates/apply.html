@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Apply for Job</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+    <h2>Apply for Job ID: {{ job_id }}</h2>
+    <nav>
+        <a href="{{ url_for('jobs') }}">Back to Jobs</a>
+        <a href="{{ url_for('home') }}">Home</a>
+    </nav>
+</header>
+<main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <ul class="flashes">
+            {% for category, message in messages %}
+                <li class="{{ category }}">{{ message }}</li>
+            {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+    <form action="" method="post" enctype="multipart/form-data" class="apply-form">
+        <label>Name: *</label><br>
+        <input type="text" name="name" required><br>
+
+        <label>Email: *</label><br>
+        <input type="email" name="email" required><br>
+
+        <label>Phone: *</label><br>
+        <input type="tel" name="phone" required><br>
+
+        <label>Education: *</label><br>
+        <input type="text" name="education" required><br>
+
+        <label>Experience: *</label><br>
+        <textarea name="experience" rows="4" required></textarea><br>
+
+        <label>Upload Resume: *</label><br>
+        <input type="file" name="resume" accept=".pdf,.doc,.docx,.txt" required><br>
+
+        <button type="submit">Submit Application</button>
+    </form>
+</main>
+</body>
+</html>

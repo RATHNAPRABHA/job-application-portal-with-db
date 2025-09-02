@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Available Jobs</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+    <h2>Available Job Openings</h2>
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('admin') }}">Admin Panel</a>
+    </nav>
+</header>
+<main>
+    <ul class="job-list">
+        {% for job in jobs %}
+        <li>
+            <strong>{{ job.title }}</strong> 
+            - <a href="{{ url_for('apply', job_id=job.id) }}">Apply Now</a>
+        </li>
+        {% endfor %}
+    </ul>
+</main>
+</body>
+</html>
